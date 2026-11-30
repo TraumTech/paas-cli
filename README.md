@@ -842,7 +842,7 @@ stapel versions publish <commit-revision>   # напр. "$GITHUB_SHA"; серв�
 ### Вход в реестр образов платформы (для CI сервиса)
 
 `stapel registry login` получает у платформы вход в реестр образов
-`registry.paas.traumtech.ru` (EPIC-31), передаёт его `docker login` и печатает
+`registry.stapel.sh` (EPIC-31), передаёт его `docker login` и печатает
 адрес репозитория образов сервиса. В GitHub Actions вход идёт по токену запуска
 (`permissions: id-token: write`), секретов в репозитории нет. Вход действует
 час и даёт право публиковать и читать только образы своего сервиса.
