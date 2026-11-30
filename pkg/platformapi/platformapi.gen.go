@@ -325,7 +325,7 @@ type BuildFormBody struct {
 type BuildResponse struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Examples: https://api.paas.traumtech.ru/schemas/BuildResponse.json
+	// Examples: https://api.stapel.sh/schemas/BuildResponse.json
 	Schema         *string                    `json:"$schema,omitempty"`
 	Branch         *string                    `json:"branch,omitempty"`
 	CommitRevision string                     `json:"commit_revision"`
@@ -342,7 +342,7 @@ type BuildResponse struct {
 type ClusterResponse struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Examples: https://api.paas.traumtech.ru/schemas/ClusterResponse.json
+	// Examples: https://api.stapel.sh/schemas/ClusterResponse.json
 	Schema        *string                 `json:"$schema,omitempty"`
 	Connected     bool                    `json:"connected"`
 	CreatedAt     time.Time               `json:"created_at"`
@@ -362,7 +362,7 @@ type ClusterResponseTopology string
 type ClustersOutputBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Examples: https://api.paas.traumtech.ru/schemas/ClustersOutputBody.json
+	// Examples: https://api.stapel.sh/schemas/ClustersOutputBody.json
 	Schema   *string           `json:"$schema,omitempty"`
 	Clusters []ClusterResponse `json:"clusters"`
 }
@@ -381,7 +381,7 @@ type CompatibilityChangeResponse struct {
 type CompatibilityReportResponse struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Examples: https://api.paas.traumtech.ru/schemas/CompatibilityReportResponse.json
+	// Examples: https://api.stapel.sh/schemas/CompatibilityReportResponse.json
 	Schema    *string                         `json:"$schema,omitempty"`
 	Breaking  bool                            `json:"breaking"`
 	Consumers []ConsumerCompatibilityResponse `json:"consumers"`
@@ -412,7 +412,7 @@ type ComponentBody struct {
 type ConnectClusterInputBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Examples: https://api.paas.traumtech.ru/schemas/ConnectClusterInputBody.json
+	// Examples: https://api.stapel.sh/schemas/ConnectClusterInputBody.json
 	Schema *string `json:"$schema,omitempty"`
 
 	// CaCertificate Корневой сертификат кластера в PEM
@@ -467,7 +467,7 @@ type DatabaseFormBodyEngine string
 type DatabaseOperatorResponse struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Examples: https://api.paas.traumtech.ru/schemas/DatabaseOperatorResponse.json
+	// Examples: https://api.stapel.sh/schemas/DatabaseOperatorResponse.json
 	Schema     *string              `json:"$schema,omitempty"`
 	Deployment string               `json:"deployment"`
 	Engine     string               `json:"engine"`
@@ -584,7 +584,7 @@ type ErrorDetail struct {
 type ErrorModel struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Examples: https://api.paas.traumtech.ru/schemas/ErrorModel.json
+	// Examples: https://api.stapel.sh/schemas/ErrorModel.json
 	Schema *string `json:"$schema,omitempty"`
 
 	// Detail A human-readable explanation specific to this occurrence of the problem.
@@ -713,7 +713,7 @@ type ProcessFormBody struct {
 type ProductResponse struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Examples: https://api.paas.traumtech.ru/schemas/ProductResponse.json
+	// Examples: https://api.stapel.sh/schemas/ProductResponse.json
 	Schema *string              `json:"$schema,omitempty"`
 	Id     string               `json:"id"`
 	Name   string               `json:"name"`
@@ -739,7 +739,7 @@ type ProtocolConsumerResponse struct {
 type ProtocolDependencyResponse struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Examples: https://api.paas.traumtech.ru/schemas/ProtocolDependencyResponse.json
+	// Examples: https://api.stapel.sh/schemas/ProtocolDependencyResponse.json
 	Schema            *string            `json:"$schema,omitempty"`
 	ConsumerServiceId openapi_types.UUID `json:"consumer_service_id"`
 	ConsumerVersionId openapi_types.UUID `json:"consumer_version_id"`
@@ -755,7 +755,7 @@ type ProtocolDependencyResponse struct {
 type ProtocolListView struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Examples: https://api.paas.traumtech.ru/schemas/ProtocolListView.json
+	// Examples: https://api.stapel.sh/schemas/ProtocolListView.json
 	Schema    *string            `json:"$schema,omitempty"`
 	Protocols []ProtocolResponse `json:"protocols"`
 	ServiceId openapi_types.UUID `json:"service_id"`
@@ -765,7 +765,7 @@ type ProtocolListView struct {
 type ProtocolPublishedResponse struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Examples: https://api.paas.traumtech.ru/schemas/ProtocolPublishedResponse.json
+	// Examples: https://api.stapel.sh/schemas/ProtocolPublishedResponse.json
 	Schema    *string                         `json:"$schema,omitempty"`
 	Breaking  bool                            `json:"breaking"`
 	Consumers []ConsumerCompatibilityResponse `json:"consumers"`
@@ -787,7 +787,7 @@ type ProtocolResponse struct {
 type ProtocolView struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Examples: https://api.paas.traumtech.ru/schemas/ProtocolView.json
+	// Examples: https://api.stapel.sh/schemas/ProtocolView.json
 	Schema                    *string                 `json:"$schema,omitempty"`
 	AttributeNarrowingSkipped *bool                   `json:"attribute_narrowing_skipped,omitempty"`
 	Document                  *map[string]interface{} `json:"document,omitempty"`
@@ -806,7 +806,7 @@ type ProtocolView struct {
 type PublishBuildInputBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Examples: https://api.paas.traumtech.ru/schemas/PublishBuildInputBody.json
+	// Examples: https://api.stapel.sh/schemas/PublishBuildInputBody.json
 	Schema *string `json:"$schema,omitempty"`
 
 	// Branch Ветка, из которой собран артефакт
@@ -841,7 +841,7 @@ type PublishBuildInputBodyContractFormat string
 type PublishVersionInputBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Examples: https://api.paas.traumtech.ru/schemas/PublishVersionInputBody.json
+	// Examples: https://api.stapel.sh/schemas/PublishVersionInputBody.json
 	Schema *string `json:"$schema,omitempty"`
 
 	// Branch Ветка, из которой собрана версия
@@ -864,7 +864,7 @@ type PublishVersionInputBody struct {
 type RegisterProtocolDependencyInputBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Examples: https://api.paas.traumtech.ru/schemas/RegisterProtocolDependencyInputBody.json
+	// Examples: https://api.stapel.sh/schemas/RegisterProtocolDependencyInputBody.json
 	Schema *string `json:"$schema,omitempty"`
 
 	// Document Снимок контракта продьюсера: OpenAPI — JSON-объект, gRPC — строка с .proto-исходником
@@ -893,7 +893,7 @@ type RegisterProtocolDependencyInputBodyFormat string
 type RequiredAccessOutputBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Examples: https://api.paas.traumtech.ru/schemas/RequiredAccessOutputBody.json
+	// Examples: https://api.stapel.sh/schemas/RequiredAccessOutputBody.json
 	Schema *string              `json:"$schema,omitempty"`
 	Rules  []AccessRuleResponse `json:"rules"`
 }
@@ -962,7 +962,7 @@ type RouteFormBody struct {
 type ServiceResponse struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Examples: https://api.paas.traumtech.ru/schemas/ServiceResponse.json
+	// Examples: https://api.stapel.sh/schemas/ServiceResponse.json
 	Schema    *string            `json:"$schema,omitempty"`
 	CreatedAt time.Time          `json:"created_at"`
 	Id        openapi_types.UUID `json:"id"`
@@ -993,7 +993,7 @@ type VersionFormBody struct {
 type VersionResponse struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
-	// Examples: https://api.paas.traumtech.ru/schemas/VersionResponse.json
+	// Examples: https://api.stapel.sh/schemas/VersionResponse.json
 	Schema         *string            `json:"$schema,omitempty"`
 	Branch         *string            `json:"branch,omitempty"`
 	CommitRevision string             `json:"commit_revision"`

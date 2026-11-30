@@ -125,7 +125,7 @@
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.paas.traumtech.ru/schemas/BuildResponse.json"
+              "https://api.stapel.sh/schemas/BuildResponse.json"
             ],
             "format": "uri",
             "readOnly": true,
@@ -178,7 +178,7 @@
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.paas.traumtech.ru/schemas/ClusterResponse.json"
+              "https://api.stapel.sh/schemas/ClusterResponse.json"
             ],
             "format": "uri",
             "readOnly": true,
@@ -238,7 +238,7 @@
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.paas.traumtech.ru/schemas/ClustersOutputBody.json"
+              "https://api.stapel.sh/schemas/ClustersOutputBody.json"
             ],
             "format": "uri",
             "readOnly": true,
@@ -291,7 +291,7 @@
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.paas.traumtech.ru/schemas/CompatibilityReportResponse.json"
+              "https://api.stapel.sh/schemas/CompatibilityReportResponse.json"
             ],
             "format": "uri",
             "readOnly": true,
@@ -355,7 +355,7 @@
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.paas.traumtech.ru/schemas/ConnectClusterInputBody.json"
+              "https://api.stapel.sh/schemas/ConnectClusterInputBody.json"
             ],
             "format": "uri",
             "readOnly": true,
@@ -473,7 +473,7 @@
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.paas.traumtech.ru/schemas/DatabaseOperatorResponse.json"
+              "https://api.stapel.sh/schemas/DatabaseOperatorResponse.json"
             ],
             "format": "uri",
             "readOnly": true,
@@ -556,7 +556,7 @@
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.paas.traumtech.ru/schemas/ErrorModel.json"
+              "https://api.stapel.sh/schemas/ErrorModel.json"
             ],
             "format": "uri",
             "readOnly": true,
@@ -907,7 +907,7 @@
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.paas.traumtech.ru/schemas/ProductResponse.json"
+              "https://api.stapel.sh/schemas/ProductResponse.json"
             ],
             "format": "uri",
             "readOnly": true,
@@ -993,7 +993,7 @@
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.paas.traumtech.ru/schemas/ProtocolDependencyResponse.json"
+              "https://api.stapel.sh/schemas/ProtocolDependencyResponse.json"
             ],
             "format": "uri",
             "readOnly": true,
@@ -1053,7 +1053,7 @@
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.paas.traumtech.ru/schemas/ProtocolListView.json"
+              "https://api.stapel.sh/schemas/ProtocolListView.json"
             ],
             "format": "uri",
             "readOnly": true,
@@ -1082,7 +1082,7 @@
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.paas.traumtech.ru/schemas/ProtocolPublishedResponse.json"
+              "https://api.stapel.sh/schemas/ProtocolPublishedResponse.json"
             ],
             "format": "uri",
             "readOnly": true,
@@ -1153,7 +1153,7 @@
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.paas.traumtech.ru/schemas/ProtocolView.json"
+              "https://api.stapel.sh/schemas/ProtocolView.json"
             ],
             "format": "uri",
             "readOnly": true,
@@ -1210,7 +1210,7 @@
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.paas.traumtech.ru/schemas/PublishBuildInputBody.json"
+              "https://api.stapel.sh/schemas/PublishBuildInputBody.json"
             ],
             "format": "uri",
             "readOnly": true,
@@ -1271,7 +1271,7 @@
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.paas.traumtech.ru/schemas/PublishVersionInputBody.json"
+              "https://api.stapel.sh/schemas/PublishVersionInputBody.json"
             ],
             "format": "uri",
             "readOnly": true,
@@ -1312,7 +1312,7 @@
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.paas.traumtech.ru/schemas/RegisterProtocolDependencyInputBody.json"
+              "https://api.stapel.sh/schemas/RegisterProtocolDependencyInputBody.json"
             ],
             "format": "uri",
             "readOnly": true,
@@ -1365,7 +1365,7 @@
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.paas.traumtech.ru/schemas/RequiredAccessOutputBody.json"
+              "https://api.stapel.sh/schemas/RequiredAccessOutputBody.json"
             ],
             "format": "uri",
             "readOnly": true,
@@ -1389,7 +1389,7 @@
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.paas.traumtech.ru/schemas/ServiceResponse.json"
+              "https://api.stapel.sh/schemas/ServiceResponse.json"
             ],
             "format": "uri",
             "readOnly": true,
@@ -1468,7 +1468,7 @@
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.paas.traumtech.ru/schemas/VersionResponse.json"
+              "https://api.stapel.sh/schemas/VersionResponse.json"
             ],
             "format": "uri",
             "readOnly": true,
@@ -2858,7 +2858,7 @@
   "servers": [
     {
       "description": "production",
-      "url": "https://api.paas.traumtech.ru"
+      "url": "https://api.stapel.sh"
     },
     {
       "description": "local",
