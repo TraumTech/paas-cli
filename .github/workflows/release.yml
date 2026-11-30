@@ -26,7 +26,7 @@ env:
   # Dogfooding: после релиза PaaS фиксирует версию paas-cli самим собой (VER-02) и
   # регистрирует зависимости этой версии из манифеста (PRT-05/CLI-15) — CLI тоже
   # реальный потребитель контракта. Сервис и состав зависимостей берёт из protocols.toml.
-  PAAS_API: https://api.stapel.sh
+  STAPEL_API: https://api.stapel.sh
   # paas-observability-sdk — приватный модуль: мимо proxy.golang.org, git с токеном.
   GOPRIVATE: github.com/TraumTech/*
 
@@ -41,7 +41,7 @@ jobs:
         with:
           go-version: stable
       - name: Доступ к приватным Go-модулям TraumTech
-        run: git config --global url."https://x-access-token:${{ secrets.PAAS_REPOS_TOKEN }}@github.com/".insteadOf "https://github.com/"
+        run: git config --global url."https://x-access-token:${{ secrets.STAPEL_REPOS_TOKEN || secrets.PAAS_REPOS_TOKEN }}@github.com/".insteadOf "https://github.com/"
       - run: go test ./...
       - name: Поставить тег следующей версии
         if: github.event_name == 'workflow_dispatch'
@@ -81,7 +81,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Установить stapel
         run: |
-          curl -fsSL "${PAAS_API}/cli/install.sh" | sh
+          curl -fsSL "${STAPEL_API}/cli/install.sh" | sh
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Зафиксировать версию в PaaS
         id: version
