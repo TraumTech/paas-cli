@@ -86,7 +86,7 @@ curl -fsSL https://api.stapel.sh/cli/install.sh | sh
 ```
 
 Ставится без `sudo` в `~/.local/bin` (каталог переопределяется переменной
-`PAAS_CLI_INSTALL_DIR`); если его нет в `PATH`, установщик подскажет, как добавить.
+`STAPEL_INSTALL_DIR`); если его нет в `PATH`, установщик подскажет, как добавить.
 Версию берёт из последнего
 [релиза](https://github.com/TraumTech/paas-cli/releases) через бэкенд платформы.
 
