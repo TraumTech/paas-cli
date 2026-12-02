@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TraumTech/paas-observability-sdk/apitest"
+	"github.com/TraumTech/stapel-go/observability/apitest"
 
 	"github.com/TraumTech/paas-cli/internal/entities"
 )

@@ -22,10 +22,6 @@ permissions:
   contents: write
   id-token: write
 
-env:
-  # paas-observability-sdk — приватный модуль: мимо proxy.golang.org, git с токеном.
-  GOPRIVATE: github.com/TraumTech/*
-
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -36,8 +32,6 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: stable
-      - name: Доступ к приватным Go-модулям TraumTech
-        run: git config --global url."https://x-access-token:${{ secrets.STAPEL_REPOS_TOKEN || secrets.PAAS_REPOS_TOKEN }}@github.com/".insteadOf "https://github.com/"
       - run: go test ./...
       - name: Поставить тег следующей версии
         if: github.event_name == 'workflow_dispatch'
