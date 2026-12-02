@@ -930,7 +930,7 @@ CLI инструментирован [Stapel Go SDK](https://github.com/TraumTec
 Метрики CLI не собираются: процессу-однодневке некому их отдавать (pull-модель),
 вместо реализации SDK подставлена заглушка. Observer собран в composition root
 вручную из компонентов SDK (`internal/app/observability.go`): пресет
-`observabilitydefault` рассчитан на сервисы — поднимает Prometheus HTTP-сервер и
+`stapelobservability` рассчитан на сервисы — поднимает Prometheus HTTP-сервер и
 экспортирует трассы только по OTLP gRPC, а внешний шлюз принимает OTLP/HTTP.
 
 ## Архитектура
