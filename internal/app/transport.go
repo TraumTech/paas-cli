@@ -7,8 +7,8 @@ import (
 	"sync"
 	"time"
 
-	observability "github.com/TraumTech/paas-observability-sdk"
-	"github.com/TraumTech/paas-observability-sdk/sdk/observabilityhttp"
+	"github.com/TraumTech/stapel-go/observability"
+	"github.com/TraumTech/stapel-go/observability/http"
 
 	"github.com/TraumTech/paas-cli/internal/entities"
 	"github.com/TraumTech/paas-cli/internal/usecases"

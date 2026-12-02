@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/TraumTech/paas-observability-sdk/sdk/observabilityhttp"
+	"github.com/TraumTech/stapel-go/observability/http"
 	"github.com/urfave/cli/v3"
 
 	browserauthorizerlocal "github.com/TraumTech/paas-cli/internal/adapters/browser_authorizer_local"

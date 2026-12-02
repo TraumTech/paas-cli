@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	observability "github.com/TraumTech/paas-observability-sdk"
-	"github.com/TraumTech/paas-observability-sdk/apitest"
+	"github.com/TraumTech/stapel-go/observability"
+	"github.com/TraumTech/stapel-go/observability/apitest"
 	"github.com/urfave/cli/v3"
 )
 

@@ -3,10 +3,10 @@ module github.com/TraumTech/paas-cli
 go 1.26.0
 
 require (
-	github.com/TraumTech/paas-observability-sdk v0.1.0
-	github.com/TraumTech/paas-observability-sdk/sdk/observabilityhttp v0.1.0
-	github.com/TraumTech/paas-observability-sdk/sdk/observabilityotel v0.1.0
-	github.com/TraumTech/paas-observability-sdk/sdk/observabilityzerolog v0.1.0
+	github.com/TraumTech/stapel-go/observability v0.4.0
+	github.com/TraumTech/stapel-go/observability/http v0.4.0
+	github.com/TraumTech/stapel-go/observability/otel v0.4.0
+	github.com/TraumTech/stapel-go/observability/zerolog v0.4.0
 	github.com/google/uuid v1.6.0
 	github.com/oapi-codegen/runtime v1.4.1
 	github.com/pelletier/go-toml/v2 v2.4.3

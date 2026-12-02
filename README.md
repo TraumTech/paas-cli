@@ -908,7 +908,7 @@ stapel dependencies register --prune <version-id>   # + снять прошлы�
 
 ## Наблюдаемость
 
-CLI инструментирован `paas-observability-sdk`: каждая команда открывает
+CLI инструментирован [Stapel Go SDK](https://github.com/TraumTech/stapel-go): каждая команда открывает
 корневой спан (имя — путь команды, например `protocols sync`), HTTP-запросы к
 платформе становятся его дочерними спанами, а `traceparent` уходит с запросами
 дальше — в Grafana Tempo видна сквозная трасса CLI → платформа.

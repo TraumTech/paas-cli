@@ -6,9 +6,9 @@ import (
 	"os"
 	"strings"
 
-	observability "github.com/TraumTech/paas-observability-sdk"
-	"github.com/TraumTech/paas-observability-sdk/sdk/observabilityotel"
-	"github.com/TraumTech/paas-observability-sdk/sdk/observabilityzerolog"
+	"github.com/TraumTech/stapel-go/observability"
+	"github.com/TraumTech/stapel-go/observability/otel"
+	"github.com/TraumTech/stapel-go/observability/zerolog"
 	"github.com/urfave/cli/v3"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
@@ -28,13 +28,13 @@ const (
 	envOTLPURL     = "OTLP_URL"
 	defaultOTLPURL = "https://otlp.stapel.sh"
 	otlpURLOff     = "off"
-	// envLogLevel/envLogEncoding — те же переменные, что у observabilitydefault.
+	// envLogLevel/envLogEncoding — те же переменные, что у stapelobservability.
 	envLogLevel    = "OBSERVABILITY_LOG_LEVEL"
 	envLogEncoding = "OBSERVABILITY_LOG_ENCODING"
 )
 
 // newObserver собирает Observer для CLI из компонентов SDK вручную:
-// observabilitydefault не подходит короткоживущему процессу на машине
+// stapelobservability не подходит короткоживущему процессу на машине
 // пользователя — он поднимает Prometheus HTTP-сервер и экспортирует трассы
 // только по OTLP gRPC, а внешний шлюз платформы принимает OTLP/HTTP.
 // Здесь: логи zerolog в stderr (по умолчанию тихо — WARN, PLAIN), метрики в
@@ -129,7 +129,7 @@ func instrumentCommands(obs observability.Observer, cmds []*cli.Command, prefix 
 }
 
 // otelPropagator адаптирует глобальный OTel TextMapPropagator к
-// observability.Propagator (как в observabilitydefault, где адаптер приватный).
+// observability.Propagator (как в stapelobservability, где адаптер приватный).
 type otelPropagator struct{}
 
 func (otelPropagator) Extract(ctx context.Context, carrier observability.TextMapCarrier) context.Context {
