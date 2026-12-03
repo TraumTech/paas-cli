@@ -1,0 +1,46 @@
+name: stapel
+
+# Собирает образ из Dockerfile и сообщает платформе о сборке. Собирается любая
+# ветка: выкатить можно только то, что собрано.
+on:
+  push:
+
+jobs:
+  # Образ едет в реестр образов платформы: вход выдаёт сама платформа по токену
+  # запуска (id-token), только в репозиторий этого сервиса — секретов нет.
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      image: ${{ steps.registry.outputs.image }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: TraumTech/setup-stapel@v1
+      - name: Войти в реестр образов платформы
+        id: registry
+        run: echo "image=$(stapel registry login):${{ github.sha }}" >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.registry.outputs.image }}
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    # Токен запуска GitHub (OIDC): платформа узнаёт сервис по репозиторию.
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: TraumTech/setup-stapel@v1
+      # Сборка не привязана к окружению: его выбирают при выкатке.
+      - name: Опубликовать сборку
+        run: |
+          stapel builds publish \
+            --branch "${{ github.ref_name }}" \
+            --image "${{ needs.build.outputs.image }}" \
+            "${{ github.sha }}"
