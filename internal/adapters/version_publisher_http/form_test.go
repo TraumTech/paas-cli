@@ -6,8 +6,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/TraumTech/paas-cli/internal/entities"
-	"github.com/TraumTech/paas-cli/pkg/platformapi"
+	"github.com/TraumTech/stapel-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/pkg/platformapi"
 )
 
 // Объявление баз (DB-03) уезжает как есть: переменная — только если объявлена,

@@ -7,7 +7,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.uber.org/mock/gomock"
 
-	"github.com/TraumTech/paas-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/entities"
 )
 
 // TRA-559/AC-4: сборщик ставится с ключом кластера и адресом платформы.

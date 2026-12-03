@@ -3,10 +3,10 @@ package usecases
 import (
 	"context"
 
-	"github.com/TraumTech/paas-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/entities"
 )
 
-//go:generate go run go.uber.org/mock/mockgen@latest -destination=dependencies_log_collector_mock_test.go -package=usecases github.com/TraumTech/paas-cli/internal/usecases LogCollectorInstaller
+//go:generate go run go.uber.org/mock/mockgen@latest -destination=dependencies_log_collector_mock_test.go -package=usecases github.com/TraumTech/stapel-cli/internal/usecases LogCollectorInstaller
 
 // LogCollectorInstaller ставит сборщик вывода сервисов локальным доступом
 // владельца кластера.

@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.uber.org/mock/gomock"
 
-	"github.com/TraumTech/paas-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/entities"
 )
 
 type fakeInventory struct {

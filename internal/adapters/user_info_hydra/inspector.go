@@ -11,7 +11,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/TraumTech/paas-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/entities"
 )
 
 const userInfoPath = "/userinfo"

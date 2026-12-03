@@ -3,10 +3,10 @@ package authwhoamicommandcli
 import (
 	"context"
 
-	"github.com/TraumTech/paas-cli/internal/usecases"
+	"github.com/TraumTech/stapel-cli/internal/usecases"
 )
 
-//go:generate go run go.uber.org/mock/mockgen@latest -destination=dependencies_mock_test.go -package=authwhoamicommandcli github.com/TraumTech/paas-cli/internal/controllers/auth_whoami_command_cli CurrentUser
+//go:generate go run go.uber.org/mock/mockgen@latest -destination=dependencies_mock_test.go -package=authwhoamicommandcli github.com/TraumTech/stapel-cli/internal/controllers/auth_whoami_command_cli CurrentUser
 
 // CurrentUser — use case «под кем выполнен вход»; интерфейс держим в контроллере
 // для тестируемости команды.

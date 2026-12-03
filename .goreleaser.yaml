@@ -1,5 +1,8 @@
 version: 2
 
+# Имена архивов релиза остаются paas-cli_*: их ждёт установщик бэкенда.
+project_name: paas-cli
+
 before:
   hooks:
     - go mod tidy
@@ -18,7 +21,7 @@ builds:
       - amd64
       - arm64
     ldflags:
-      - -s -w -X github.com/TraumTech/paas-cli/internal/app.Version={{ .Version }}
+      - -s -w -X github.com/TraumTech/stapel-cli/internal/app.Version={{ .Version }}
 
 archives:
   - id: paas-cli
@@ -36,4 +39,4 @@ checksum:
 release:
   github:
     owner: TraumTech
-    name: paas-cli
+    name: stapel-cli

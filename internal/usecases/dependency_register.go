@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/TraumTech/paas-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/entities"
 )
 
 // RegisterDependencyUseCase регистрирует в реестре весь состав зависимостей версии

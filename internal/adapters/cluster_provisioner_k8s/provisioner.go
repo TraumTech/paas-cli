@@ -14,9 +14,9 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/client-go/kubernetes"
 
-	"github.com/TraumTech/paas-cli/internal/adapters/kubeconfig"
-	"github.com/TraumTech/paas-cli/internal/entities"
-	"github.com/TraumTech/paas-cli/internal/usecases"
+	"github.com/TraumTech/stapel-cli/internal/adapters/kubeconfig"
+	"github.com/TraumTech/stapel-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/usecases"
 )
 
 const (

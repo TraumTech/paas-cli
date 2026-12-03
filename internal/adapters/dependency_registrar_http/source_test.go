@@ -11,9 +11,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/TraumTech/paas-cli/internal/adapters/dependency_registrar_http"
-	"github.com/TraumTech/paas-cli/internal/entities"
-	"github.com/TraumTech/paas-cli/internal/usecases"
+	"github.com/TraumTech/stapel-cli/internal/adapters/dependency_registrar_http"
+	"github.com/TraumTech/stapel-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/usecases"
 )
 
 const (

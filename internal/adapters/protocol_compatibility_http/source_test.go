@@ -11,8 +11,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/TraumTech/paas-cli/internal/adapters/protocol_compatibility_http"
-	"github.com/TraumTech/paas-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/adapters/protocol_compatibility_http"
+	"github.com/TraumTech/stapel-cli/internal/entities"
 )
 
 const svcID = "019ec073-3da6-705b-b19e-bbcca56656e1"

@@ -20,7 +20,7 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/TraumTech/paas-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/entities"
 )
 
 // waitTimeout ограничивает ожидание: закрытую вкладку CLI никак не увидит,

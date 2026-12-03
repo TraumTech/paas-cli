@@ -10,8 +10,8 @@ import (
 	"github.com/TraumTech/stapel-go/observability"
 	"github.com/TraumTech/stapel-go/observability/http"
 
-	"github.com/TraumTech/paas-cli/internal/entities"
-	"github.com/TraumTech/paas-cli/internal/usecases"
+	"github.com/TraumTech/stapel-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/usecases"
 )
 
 // unauthorizedTransport переводит отказ платформы «не аутентифицирован» на язык

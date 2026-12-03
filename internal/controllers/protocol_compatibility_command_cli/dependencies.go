@@ -3,11 +3,11 @@ package protocolcompatibilitycommandcli
 import (
 	"context"
 
-	"github.com/TraumTech/paas-cli/internal/entities"
-	"github.com/TraumTech/paas-cli/internal/usecases"
+	"github.com/TraumTech/stapel-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/usecases"
 )
 
-//go:generate go run go.uber.org/mock/mockgen@latest -destination=dependencies_mock_test.go -package=protocolcompatibilitycommandcli github.com/TraumTech/paas-cli/internal/controllers/protocol_compatibility_command_cli CompatibilityChecker,ManifestCompatibilityChecker
+//go:generate go run go.uber.org/mock/mockgen@latest -destination=dependencies_mock_test.go -package=protocolcompatibilitycommandcli github.com/TraumTech/stapel-cli/internal/controllers/protocol_compatibility_command_cli CompatibilityChecker,ManifestCompatibilityChecker
 
 // CompatibilityChecker — use case проверки совместимости кандидата; интерфейс
 // держим в контроллере для тестируемости команды.

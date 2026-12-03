@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/TraumTech/paas-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/entities"
 )
 
 // resolveSelfID резолвит имя текущего сервиса (из манифеста) в его id у платформы —

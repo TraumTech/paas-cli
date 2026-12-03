@@ -3,7 +3,7 @@ package checkcommandcli
 import (
 	"context"
 
-	"github.com/TraumTech/paas-cli/internal/usecases"
+	"github.com/TraumTech/stapel-cli/internal/usecases"
 )
 
 // ServiceFileChecker — use case проверки файла сервиса; интерфейс держим в

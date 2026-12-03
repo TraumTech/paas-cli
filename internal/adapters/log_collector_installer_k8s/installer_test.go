@@ -7,7 +7,7 @@ import (
 	"github.com/stretchr/testify/require"
 	appsv1 "k8s.io/api/apps/v1"
 
-	"github.com/TraumTech/paas-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/entities"
 )
 
 var collector = entities.LogCollector{PushURL: entities.DefaultLogPushURL, Key: "s3cret"}

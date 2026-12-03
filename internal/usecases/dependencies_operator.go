@@ -3,10 +3,10 @@ package usecases
 import (
 	"context"
 
-	"github.com/TraumTech/paas-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/entities"
 )
 
-//go:generate go run go.uber.org/mock/mockgen@latest -destination=dependencies_operator_mock_test.go -package=usecases github.com/TraumTech/paas-cli/internal/usecases DatabaseOperatorSource,ClusterDirectory,OperatorInstaller
+//go:generate go run go.uber.org/mock/mockgen@latest -destination=dependencies_operator_mock_test.go -package=usecases github.com/TraumTech/stapel-cli/internal/usecases DatabaseOperatorSource,ClusterDirectory,OperatorInstaller
 
 // DatabaseOperatorSource — оператор СУБД от платформы: манифест и право,
 // которое ей нужно после установки. Не зашито в CLI по той же причине, что и

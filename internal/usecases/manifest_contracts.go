@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/TraumTech/paas-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/entities"
 )
 
 // manifestContracts — контракты манифеста, прочитанные и проверенные до похода

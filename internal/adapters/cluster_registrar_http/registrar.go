@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/TraumTech/paas-cli/internal/adapters/platformhttp"
-	"github.com/TraumTech/paas-cli/internal/entities"
-	"github.com/TraumTech/paas-cli/pkg/platformapi"
+	"github.com/TraumTech/stapel-cli/internal/adapters/platformhttp"
+	"github.com/TraumTech/stapel-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/pkg/platformapi"
 )
 
 type Registrar struct {

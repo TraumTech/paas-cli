@@ -16,7 +16,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/TraumTech/paas-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/entities"
 )
 
 const (

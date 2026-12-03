@@ -9,8 +9,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/TraumTech/paas-cli/internal/adapters/protocol_store_file"
-	"github.com/TraumTech/paas-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/adapters/protocol_store_file"
+	"github.com/TraumTech/stapel-cli/internal/entities"
 )
 
 func TestStoreSave_WritesToServiceDir(t *testing.T) {

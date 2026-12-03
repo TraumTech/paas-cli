@@ -3,10 +3,10 @@ package usecases
 import (
 	"context"
 
-	"github.com/TraumTech/paas-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/entities"
 )
 
-//go:generate go run go.uber.org/mock/mockgen@latest -destination=dependencies_cluster_mock_test.go -package=usecases github.com/TraumTech/paas-cli/internal/usecases ClusterAccessSource,ClusterProvisioner,ClusterRegistrar
+//go:generate go run go.uber.org/mock/mockgen@latest -destination=dependencies_cluster_mock_test.go -package=usecases github.com/TraumTech/stapel-cli/internal/usecases ClusterAccessSource,ClusterProvisioner,ClusterRegistrar
 
 // ClusterAccessSource — что платформа просит в подключаемом кластере. Список
 // приходит от неё, а не зашит в CLI: иначе он устареет с первым же изменением
