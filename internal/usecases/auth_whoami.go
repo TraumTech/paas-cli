@@ -3,18 +3,22 @@ package usecases
 import (
 	"context"
 	"fmt"
+
+	"github.com/TraumTech/paas-cli/internal/entities"
 )
 
 // WhoAmIUseCase отвечает, под кем выполнен вход. Сохранённый вход не берётся на
 // веру: он проверяется у сервера авторизации, поэтому истёкший или отозванный
 // вход честно сообщается пользователю.
 type WhoAmIUseCase struct {
-	sessions SessionStore
-	login    LoginInspector
+	sessions  SessionStore
+	login     LoginInspector
+	directory OrganizationDirectory
+	scope     entities.OrganizationScope
 }
 
-func NewWhoAmI(sessions SessionStore, login LoginInspector) *WhoAmIUseCase {
-	return &WhoAmIUseCase{sessions: sessions, login: login}
+func NewWhoAmI(sessions SessionStore, login LoginInspector, directory OrganizationDirectory, scope entities.OrganizationScope) *WhoAmIUseCase {
+	return &WhoAmIUseCase{sessions: sessions, login: login, directory: directory, scope: scope}
 }
 
 func (uc *WhoAmIUseCase) Execute(ctx context.Context) (*WhoAmIResult, error) {
@@ -25,5 +29,11 @@ func (uc *WhoAmIUseCase) Execute(ctx context.Context) (*WhoAmIResult, error) {
 	if err != nil {
 		return nil, fmt.Errorf("inspect login: %w", err)
 	}
-	return &WhoAmIResult{Email: user.Email, UserID: user.UserID}, nil
+	organizations, err := uc.directory.Organizations(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("list organizations: %w", err)
+	}
+	result := &WhoAmIResult{Email: user.Email, UserID: user.UserID, OrganizationScope: uc.scope}
+	result.Organization, result.OrganizationKnown = uc.scope.Pick(organizations)
+	return result, nil
 }

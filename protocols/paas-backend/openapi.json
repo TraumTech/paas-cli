@@ -1874,6 +1874,57 @@
           "created_at"
         ],
         "type": "object"
+      },
+      "OrganizationListOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/OrganizationListOutputBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "organizations": {
+            "items": {
+              "$ref": "#/components/schemas/OrganizationListItem"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "organizations"
+        ],
+        "type": "object"
+      },
+      "OrganizationListItem": {
+        "additionalProperties": false,
+        "properties": {
+          "current": {
+            "description": "В ней идёт этот запрос",
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "personal": {
+            "description": "Личная организация пользователя, заведена платформой сама",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "personal",
+          "current"
+        ],
+        "type": "object"
       }
     }
   },
@@ -2843,6 +2894,38 @@
         "summary": "Отозвать личный токен доступа",
         "tags": [
           "tokens"
+        ]
+      }
+    },
+    "/organizations": {
+      "get": {
+        "description": "Организации, где пользователь участник, старые сверху; личная помечена `personal`, `current` — та, в которой идёт этот запрос. Организацию выбирает клиент заголовком `X-Organization-Id` в каждом запросе; без заголовка — личная.",
+        "operationId": "list-organizations",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationListOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Организации пользователя",
+        "tags": [
+          "organizations"
         ]
       }
     }
