@@ -7,8 +7,8 @@ import (
 
 	"github.com/urfave/cli/v3"
 
-	"github.com/TraumTech/paas-cli/internal/entities"
-	"github.com/TraumTech/paas-cli/internal/usecases"
+	"github.com/TraumTech/stapel-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/usecases"
 )
 
 const manifestFlag = "manifest"

@@ -31,10 +31,10 @@ import (
 	"k8s.io/client-go/rest"
 	"k8s.io/client-go/restmapper"
 
-	clusterprovisionerk8s "github.com/TraumTech/paas-cli/internal/adapters/cluster_provisioner_k8s"
-	"github.com/TraumTech/paas-cli/internal/adapters/kubeconfig"
-	"github.com/TraumTech/paas-cli/internal/entities"
-	"github.com/TraumTech/paas-cli/internal/usecases"
+	clusterprovisionerk8s "github.com/TraumTech/stapel-cli/internal/adapters/cluster_provisioner_k8s"
+	"github.com/TraumTech/stapel-cli/internal/adapters/kubeconfig"
+	"github.com/TraumTech/stapel-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/usecases"
 )
 
 const (

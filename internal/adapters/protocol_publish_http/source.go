@@ -9,9 +9,9 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/TraumTech/paas-cli/internal/adapters/platformhttp"
-	"github.com/TraumTech/paas-cli/internal/entities"
-	"github.com/TraumTech/paas-cli/pkg/platformapi"
+	"github.com/TraumTech/stapel-cli/internal/adapters/platformhttp"
+	"github.com/TraumTech/stapel-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/pkg/platformapi"
 )
 
 // Source публикует контракт под версией сервиса через сгенерированный из контракта

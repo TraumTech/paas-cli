@@ -8,7 +8,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/TraumTech/paas-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/entities"
 )
 
 // Store пишет контракт в <destDir>/<service-name>/<файл по формату> атомарно:

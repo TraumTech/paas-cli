@@ -3,7 +3,7 @@ package usecases
 import (
 	"context"
 
-	"github.com/TraumTech/paas-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/entities"
 )
 
 // InventorySource отдаёт заведённое в организации, с чем сверяется файл

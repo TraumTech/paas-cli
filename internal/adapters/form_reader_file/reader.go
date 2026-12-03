@@ -10,8 +10,8 @@ import (
 	"io/fs"
 	"os"
 
-	servicefile "github.com/TraumTech/paas-cli/internal/adapters/service_file"
-	"github.com/TraumTech/paas-cli/internal/entities"
+	servicefile "github.com/TraumTech/stapel-cli/internal/adapters/service_file"
+	"github.com/TraumTech/stapel-cli/internal/entities"
 )
 
 type Reader struct{}

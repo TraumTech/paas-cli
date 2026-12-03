@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TraumTech/paas-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/entities"
 )
 
 func fakeJWT(payload string) string {

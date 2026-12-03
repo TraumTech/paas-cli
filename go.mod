@@ -1,4 +1,4 @@
-module github.com/TraumTech/paas-cli
+module github.com/TraumTech/stapel-cli
 
 go 1.26.0
 

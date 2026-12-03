@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/TraumTech/paas-cli/internal/app"
+	"github.com/TraumTech/stapel-cli/internal/app"
 )
 
 func main() {

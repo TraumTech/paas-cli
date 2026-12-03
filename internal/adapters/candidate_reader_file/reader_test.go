@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/TraumTech/paas-cli/internal/adapters/candidate_reader_file"
+	"github.com/TraumTech/stapel-cli/internal/adapters/candidate_reader_file"
 )
 
 func TestRead_ReturnsFileContent(t *testing.T) {

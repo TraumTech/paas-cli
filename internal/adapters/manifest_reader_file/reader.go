@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"os"
 
-	servicefile "github.com/TraumTech/paas-cli/internal/adapters/service_file"
-	"github.com/TraumTech/paas-cli/internal/entities"
+	servicefile "github.com/TraumTech/stapel-cli/internal/adapters/service_file"
+	"github.com/TraumTech/stapel-cli/internal/entities"
 )
 
 // Reader читает манифест репозитория. Единственный манифест — файл сервиса

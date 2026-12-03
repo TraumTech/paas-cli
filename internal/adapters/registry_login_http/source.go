@@ -10,8 +10,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/TraumTech/paas-cli/internal/adapters/platformhttp"
-	"github.com/TraumTech/paas-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/adapters/platformhttp"
+	"github.com/TraumTech/stapel-cli/internal/entities"
 )
 
 type Source struct {

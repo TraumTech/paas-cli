@@ -88,13 +88,13 @@ curl -fsSL https://api.stapel.sh/cli/install.sh | sh
 Ставится без `sudo` в `~/.local/bin` (каталог переопределяется переменной
 `STAPEL_INSTALL_DIR`); если его нет в `PATH`, установщик подскажет, как добавить.
 Версию берёт из последнего
-[релиза](https://github.com/TraumTech/paas-cli/releases) через бэкенд платформы.
+[релиза](https://github.com/TraumTech/stapel-cli/releases) через бэкенд платформы.
 
 Альтернативы (любая ОС): готовые бинари (linux/macOS/windows, amd64/arm64) — в
-[GitHub Releases](https://github.com/TraumTech/paas-cli/releases). Или через Go:
+[GitHub Releases](https://github.com/TraumTech/stapel-cli/releases). Или через Go:
 
 ```sh
-go install github.com/TraumTech/paas-cli/cmd/stapel@latest
+go install github.com/TraumTech/stapel-cli/cmd/stapel@latest
 ```
 
 Или собрать локально:

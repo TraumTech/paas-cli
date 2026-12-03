@@ -13,7 +13,7 @@ import (
 
 	"github.com/TraumTech/stapel-go/observability/apitest"
 
-	"github.com/TraumTech/paas-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/entities"
 )
 
 // Секрет прежнего вида (до IAP-04) не предъявляется: платформа его не примет,

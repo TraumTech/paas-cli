@@ -11,7 +11,7 @@ import (
 	"github.com/urfave/cli/v3"
 	"go.uber.org/mock/gomock"
 
-	"github.com/TraumTech/paas-cli/internal/usecases"
+	"github.com/TraumTech/stapel-cli/internal/usecases"
 )
 
 func rootWith(logout UserLogout, out *bytes.Buffer) *cli.Command {

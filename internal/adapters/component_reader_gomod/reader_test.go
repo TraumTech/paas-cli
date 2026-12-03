@@ -8,8 +8,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	componentreadergomod "github.com/TraumTech/paas-cli/internal/adapters/component_reader_gomod"
-	"github.com/TraumTech/paas-cli/internal/entities"
+	componentreadergomod "github.com/TraumTech/stapel-cli/internal/adapters/component_reader_gomod"
+	"github.com/TraumTech/stapel-cli/internal/entities"
 )
 
 func TestReadGoMod(t *testing.T) {

@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/TraumTech/paas-cli/internal/entities"
+	"github.com/TraumTech/stapel-cli/internal/entities"
 )
 
 type fakeRegistrySource struct {

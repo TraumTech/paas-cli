@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/TraumTech/paas-cli/internal/adapters/platformhttp"
-	"github.com/TraumTech/paas-cli/pkg/platformapi"
+	"github.com/TraumTech/stapel-cli/internal/adapters/platformhttp"
+	"github.com/TraumTech/stapel-cli/pkg/platformapi"
 )
 
 // Resolver находит id сервисов платформы по именам через список сервисов с
