@@ -1,5 +1,9 @@
 version: 2
 
+# Имя архивов (paas-cli_…) ждёт установщик платформы; без этой строки GoReleaser
+# берёт имя репозитория.
+project_name: paas-cli
+
 before:
   hooks:
     - go mod tidy
@@ -36,5 +40,4 @@ checksum:
 release:
   github:
     owner: TraumTech
-    # Репозиторий переименован; имена архивов (paas-cli_…) прежние — их ждёт установщик.
     name: stapel-cli
