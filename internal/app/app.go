@@ -37,10 +37,12 @@ import (
 	registrydirectoryhttp "github.com/TraumTech/paas-cli/internal/adapters/registry_directory_http"
 	registryloginhttp "github.com/TraumTech/paas-cli/internal/adapters/registry_login_http"
 	servicefile "github.com/TraumTech/paas-cli/internal/adapters/service_file"
+	serviceinithttp "github.com/TraumTech/paas-cli/internal/adapters/service_init_http"
 	serviceresolverhttp "github.com/TraumTech/paas-cli/internal/adapters/service_resolver_http"
 	sessionstorefile "github.com/TraumTech/paas-cli/internal/adapters/session_store_file"
 	userinfohydra "github.com/TraumTech/paas-cli/internal/adapters/user_info_hydra"
 	versionpublisherhttp "github.com/TraumTech/paas-cli/internal/adapters/version_publisher_http"
+	workingcopygit "github.com/TraumTech/paas-cli/internal/adapters/working_copy_git"
 	authlogincommandcli "github.com/TraumTech/paas-cli/internal/controllers/auth_login_command_cli"
 	authlogoutcommandcli "github.com/TraumTech/paas-cli/internal/controllers/auth_logout_command_cli"
 	authwhoamicommandcli "github.com/TraumTech/paas-cli/internal/controllers/auth_whoami_command_cli"
@@ -50,6 +52,7 @@ import (
 	clusterlogsinstallcommandcli "github.com/TraumTech/paas-cli/internal/controllers/cluster_logs_install_command_cli"
 	databaseoperatorinstallcommandcli "github.com/TraumTech/paas-cli/internal/controllers/database_operator_install_command_cli"
 	dependencyregistercommandcli "github.com/TraumTech/paas-cli/internal/controllers/dependency_register_command_cli"
+	initcommandcli "github.com/TraumTech/paas-cli/internal/controllers/init_command_cli"
 	organizationlistcommandcli "github.com/TraumTech/paas-cli/internal/controllers/organization_list_command_cli"
 	organizationusecommandcli "github.com/TraumTech/paas-cli/internal/controllers/organization_use_command_cli"
 	protocolcompatibilitycommandcli "github.com/TraumTech/paas-cli/internal/controllers/protocol_compatibility_command_cli"
@@ -183,6 +186,15 @@ func Run(ctx context.Context, args []string) error {
 		return path
 	})
 
+	// Сервис заводит только вошедший пользователь: токенам сервиса и CI
+	// платформа эту операцию не даёт.
+	serviceInit, err := serviceinithttp.New(baseURL, client)
+	if err != nil {
+		return err
+	}
+	initService := initcommandcli.New(usecases.NewInitService(
+		workingcopygit.New(), manifests, serviceInit, serviceInit, baseURL, envToken != "" || credential != nil))
+
 	publishSource, err := protocolpublishhttp.New(baseURL, client)
 	if err != nil {
 		return err
@@ -249,6 +261,7 @@ func Run(ctx context.Context, args []string) error {
 			},
 		},
 		Commands: []*cli.Command{
+			initService.CLICommand(),
 			check.CLICommand(),
 			{
 				Name:  "protocols",

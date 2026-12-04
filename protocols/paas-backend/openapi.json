@@ -1875,6 +1875,187 @@
         ],
         "type": "object"
       },
+      "CreateServiceInputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/CreateServiceInputBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "database_server": {
+            "description": "Имя подключённой СУБД организации — объявить в заготовке репозитория базу данных сервиса; пусто — без базы",
+            "type": "string"
+          },
+          "existing_repository": {
+            "description": "Привязать существующий репозиторий подключения с именем сервиса вместо создания нового из заготовки; database_server при этом не применяется",
+            "type": "boolean"
+          },
+          "listen_port": {
+            "description": "Порт, который слушает сервис из своего репозитория; пусто — из EXPOSE в Dockerfile, без него 8080",
+            "format": "int64",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "local_setup": {
+            "description": "Файл сервиса и конвейер сборки клиент создаёт в рабочей копии сам (stapel init): ветку stapel-setup платформа не кладёт и Dockerfile в репозитории не проверяет; применяется только вместе с repository или existing_repository",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Имя сервиса",
+            "type": "string"
+          },
+          "product_id": {
+            "description": "Продукт организации, которому принадлежит сервис; пусто — единственный продукт организации, а если продуктов нет — заводится продукт с именем сервиса (при нескольких — обязательно)",
+            "format": "uuid",
+            "type": "string"
+          },
+          "repository": {
+            "description": "Свой репозиторий подключения с Dockerfile в корне (owner/name или имя): сервис заводится поверх него, файл сервиса и конвейер сборки платформа кладёт веткой stapel-setup; database_server при этом не применяется",
+            "type": "string"
+          },
+          "scm_connection_id": {
+            "description": "Подключение организации к хостингу кода, в котором завести репозиторий; пусто — единственное подключение организации (при нескольких — обязательно)",
+            "format": "uuid",
+            "type": "string"
+          },
+          "template": {
+            "description": "Шаблон заготовки нового репозитория: go — сервис на Go с go vet и go test в конвейере; minimal — без привязки к языку: Dockerfile с заглушкой, файл сервиса и конвейер сборки. Пусто — go. Для своего репозитория не применяется",
+            "enum": [
+              "go",
+              "minimal"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "ScmConnectionsResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/ScmConnectionsResponse.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "connections": {
+            "items": {
+              "$ref": "#/components/schemas/SCMConnectionResponse"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "connections"
+        ],
+        "type": "object"
+      },
+      "ScmRepositoriesResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/ScmRepositoriesResponse.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "repositories": {
+            "items": {
+              "$ref": "#/components/schemas/ScmRepositoryResponse"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "repositories"
+        ],
+        "type": "object"
+      },
+      "SCMConnectionResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/SCMConnectionResponse.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "account_login": {
+            "description": "Организация GitHub или полный путь группы GitLab",
+            "type": "string"
+          },
+          "account_type": {
+            "description": "Тип аккаунта на хостинге: Organization или User (GitHub), Group (GitLab). В аккаунте User новый репозиторий из заготовки не заводится",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "instance_url": {
+            "description": "Адрес инстанса GitLab; у GitHub отсутствует",
+            "type": "string"
+          },
+          "provider": {
+            "description": "Хостинг кода: github или gitlab",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "provider",
+          "account_login",
+          "account_type"
+        ],
+        "type": "object"
+      },
+      "ScmRepositoryResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "attached": {
+            "description": "Уже привязан к сервису организации — выбрать нельзя",
+            "type": "boolean"
+          },
+          "full_name": {
+            "description": "Координата на хостинге: «владелец/имя»",
+            "type": "string"
+          },
+          "repo_url": {
+            "description": "Адрес репозитория на хостинге",
+            "type": "string"
+          },
+          "scm_connection_id": {
+            "description": "Подключение, которому виден репозиторий",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "full_name",
+          "repo_url",
+          "scm_connection_id",
+          "attached"
+        ],
+        "type": "object"
+      },
       "OrganizationListOutputBody": {
         "additionalProperties": false,
         "properties": {
@@ -1934,6 +2115,38 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/organizations": {
+      "get": {
+        "description": "Организации, где пользователь участник, старые сверху; личная помечена `personal`, `current` — та, в которой идёт этот запрос. Организацию выбирает клиент заголовком `X-Organization-Id` в каждом запросе; без заголовка — личная.",
+        "operationId": "list-organizations",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationListOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Организации пользователя",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
     "/organizations/current/clusters": {
       "get": {
         "description": "Перечень подключённых кластеров организации (CLS-01). last_contact_at показывает, когда связь подтверждалась последний раз: доступ могли отозвать на стороне владельца.",
@@ -2225,6 +2438,45 @@
           }
         },
         "summary": "Список сервисов",
+        "tags": [
+          "services"
+        ]
+      },
+      "post": {
+        "operationId": "create-service",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateServiceInputBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceResponse"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Создать сервис",
         "tags": [
           "services"
         ]
@@ -2897,16 +3149,16 @@
         ]
       }
     },
-    "/organizations": {
+    "/organizations/current/scm-connections": {
       "get": {
-        "description": "Организации, где пользователь участник, старые сверху; личная помечена `personal`, `current` — та, в которой идёт этот запрос. Организацию выбирает клиент заголовком `X-Organization-Id` в каждом запросе; без заголовка — личная.",
-        "operationId": "list-organizations",
+        "description": "Перечень подключений организации (REPO-05); их может быть несколько — по одному на организацию на хостинге (REPO-11). Пустой перечень означает, что репозитории сервисов заводить негде.",
+        "operationId": "list-scm-connections",
         "responses": {
           "200": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/OrganizationListOutputBody"
+                  "$ref": "#/components/schemas/ScmConnectionsResponse"
                 }
               }
             },
@@ -2923,7 +3175,39 @@
             "description": "Error"
           }
         },
-        "summary": "Организации пользователя",
+        "summary": "Подключения организации к хостингам кода",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/organizations/current/scm-repositories": {
+      "get": {
+        "description": "Репозитории, которые подключения организации видят на хостингах кода (TRA-561): из них выбирают репозиторий нового сервиса. Уже привязанные к сервисам помечены `attached`, архивные не отдаются. Платформа перечень не хранит: он верен на момент запроса. Подключений нет — перечень пуст.",
+        "operationId": "list-scm-repositories",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScmRepositoriesResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Репозитории, доступные подключениям организации",
         "tags": [
           "organizations"
         ]

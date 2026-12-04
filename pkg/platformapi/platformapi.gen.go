@@ -72,6 +72,24 @@ func (e ConnectClusterInputBodyTopology) Valid() bool {
 	}
 }
 
+// Defines values for CreateServiceInputBodyTemplate.
+const (
+	Go      CreateServiceInputBodyTemplate = "go"
+	Minimal CreateServiceInputBodyTemplate = "minimal"
+)
+
+// Valid indicates whether the value is a known member of the CreateServiceInputBodyTemplate enum.
+func (e CreateServiceInputBodyTemplate) Valid() bool {
+	switch e {
+	case Go:
+		return true
+	case Minimal:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DatabaseFormBodyEngine.
 const (
 	DatabaseFormBodyEnginePostgres DatabaseFormBodyEngine = "postgres"
@@ -444,6 +462,44 @@ type ConsumerCompatibilityResponse struct {
 	ConsumerVersionId     openapi_types.UUID            `json:"consumer_version_id"`
 	ConsumerVersionNumber int64                         `json:"consumer_version_number"`
 }
+
+// CreateServiceInputBody defines model for CreateServiceInputBody.
+type CreateServiceInputBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Examples: https://api.stapel.sh/schemas/CreateServiceInputBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// DatabaseServer Имя подключённой СУБД организации — объявить в заготовке репозитория базу данных сервиса; пусто — без базы
+	DatabaseServer *string `json:"database_server,omitempty"`
+
+	// ExistingRepository Привязать существующий репозиторий подключения с именем сервиса вместо создания нового из заготовки; database_server при этом не применяется
+	ExistingRepository *bool `json:"existing_repository,omitempty"`
+
+	// ListenPort Порт, который слушает сервис из своего репозитория; пусто — из EXPOSE в Dockerfile, без него 8080
+	ListenPort *int64 `json:"listen_port,omitempty"`
+
+	// LocalSetup Файл сервиса и конвейер сборки клиент создаёт в рабочей копии сам (stapel init): ветку stapel-setup платформа не кладёт и Dockerfile в репозитории не проверяет; применяется только вместе с repository или existing_repository
+	LocalSetup *bool `json:"local_setup,omitempty"`
+
+	// Name Имя сервиса
+	Name string `json:"name"`
+
+	// ProductId Продукт организации, которому принадлежит сервис; пусто — единственный продукт организации, а если продуктов нет — заводится продукт с именем сервиса (при нескольких — обязательно)
+	ProductId *openapi_types.UUID `json:"product_id,omitempty"`
+
+	// Repository Свой репозиторий подключения с Dockerfile в корне (owner/name или имя): сервис заводится поверх него, файл сервиса и конвейер сборки платформа кладёт веткой stapel-setup; database_server при этом не применяется
+	Repository *string `json:"repository,omitempty"`
+
+	// ScmConnectionId Подключение организации к хостингу кода, в котором завести репозиторий; пусто — единственное подключение организации (при нескольких — обязательно)
+	ScmConnectionId *openapi_types.UUID `json:"scm_connection_id,omitempty"`
+
+	// Template Шаблон заготовки нового репозитория: go — сервис на Go с go vet и go test в конвейере; minimal — без привязки к языку: Dockerfile с заглушкой, файл сервиса и конвейер сборки. Пусто — go. Для своего репозитория не применяется
+	Template *CreateServiceInputBodyTemplate `json:"template,omitempty"`
+}
+
+// CreateServiceInputBodyTemplate Шаблон заготовки нового репозитория: go — сервис на Go с go vet и go test в конвейере; minimal — без привязки к языку: Dockerfile с заглушкой, файл сервиса и конвейер сборки. Пусто — go. Для своего репозитория не применяется
+type CreateServiceInputBodyTemplate string
 
 // DatabaseFormBody defines model for DatabaseFormBody.
 type DatabaseFormBody struct {
@@ -978,6 +1034,60 @@ type RouteFormBody struct {
 	Zone string `json:"zone"`
 }
 
+// SCMConnectionResponse defines model for SCMConnectionResponse.
+type SCMConnectionResponse struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Examples: https://api.stapel.sh/schemas/SCMConnectionResponse.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// AccountLogin Организация GitHub или полный путь группы GitLab
+	AccountLogin string `json:"account_login"`
+
+	// AccountType Тип аккаунта на хостинге: Organization или User (GitHub), Group (GitLab). В аккаунте User новый репозиторий из заготовки не заводится
+	AccountType string             `json:"account_type"`
+	Id          openapi_types.UUID `json:"id"`
+
+	// InstanceUrl Адрес инстанса GitLab; у GitHub отсутствует
+	InstanceUrl *string `json:"instance_url,omitempty"`
+
+	// Provider Хостинг кода: github или gitlab
+	Provider string `json:"provider"`
+}
+
+// ScmConnectionsResponse defines model for ScmConnectionsResponse.
+type ScmConnectionsResponse struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Examples: https://api.stapel.sh/schemas/ScmConnectionsResponse.json
+	Schema      *string                 `json:"$schema,omitempty"`
+	Connections []SCMConnectionResponse `json:"connections"`
+}
+
+// ScmRepositoriesResponse defines model for ScmRepositoriesResponse.
+type ScmRepositoriesResponse struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Examples: https://api.stapel.sh/schemas/ScmRepositoriesResponse.json
+	Schema       *string                 `json:"$schema,omitempty"`
+	Repositories []ScmRepositoryResponse `json:"repositories"`
+}
+
+// ScmRepositoryResponse defines model for ScmRepositoryResponse.
+type ScmRepositoryResponse struct {
+	// Attached Уже привязан к сервису организации — выбрать нельзя
+	Attached bool `json:"attached"`
+
+	// FullName Координата на хостинге: «владелец/имя»
+	FullName string `json:"full_name"`
+
+	// RepoUrl Адрес репозитория на хостинге
+	RepoUrl string `json:"repo_url"`
+
+	// ScmConnectionId Подключение, которому виден репозиторий
+	ScmConnectionId openapi_types.UUID `json:"scm_connection_id"`
+}
+
 // ServiceResponse defines model for ServiceResponse.
 type ServiceResponse struct {
 	// Schema A URL to the JSON Schema for this object.
@@ -1078,6 +1188,9 @@ type PublishProtocolParamsFormat string
 
 // ConnectClusterJSONRequestBody defines body for ConnectCluster for application/json ContentType.
 type ConnectClusterJSONRequestBody = ConnectClusterInputBody
+
+// CreateServiceJSONRequestBody defines body for CreateService for application/json ContentType.
+type CreateServiceJSONRequestBody = CreateServiceInputBody
 
 // PublishBuildJSONRequestBody defines body for PublishBuild for application/json ContentType.
 type PublishBuildJSONRequestBody = PublishBuildInputBody
@@ -1233,10 +1346,38 @@ type ClientInterface interface {
 	// Corresponds with GET /organizations/current/environments (the `ListEnvironments` operationId).
 	ListEnvironments(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListScmConnections Подключения организации к хостингам кода
+	//
+	// Перечень подключений организации (REPO-05); их может быть несколько — по одному на организацию на хостинге (REPO-11). Пустой перечень означает, что репозитории сервисов заводить негде.
+	//
+	// Corresponds with GET /organizations/current/scm-connections (the `ListScmConnections` operationId).
+	ListScmConnections(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListScmRepositories Репозитории, доступные подключениям организации
+	//
+	// Репозитории, которые подключения организации видят на хостингах кода (TRA-561): из них выбирают репозиторий нового сервиса. Уже привязанные к сервисам помечены `attached`, архивные не отдаются. Платформа перечень не хранит: он верен на момент запроса. Подключений нет — перечень пуст.
+	//
+	// Corresponds with GET /organizations/current/scm-repositories (the `ListScmRepositories` operationId).
+	ListScmRepositories(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListServices Список сервисов
 	//
 	// Corresponds with GET /services (the `ListServices` operationId).
 	ListServices(ctx context.Context, params *ListServicesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateServiceWithBody Создать сервис
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /services (the `CreateService` operationId).
+	CreateServiceWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateService Создать сервис
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /services (the `CreateService` operationId).
+	CreateService(ctx context.Context, body CreateServiceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetService Получить сервис по ID
 	//
@@ -1498,11 +1639,79 @@ func (c *Client) ListEnvironments(ctx context.Context, reqEditors ...RequestEdit
 	return c.Client.Do(req)
 }
 
+// ListScmConnections Подключения организации к хостингам кода
+//
+// Перечень подключений организации (REPO-05); их может быть несколько — по одному на организацию на хостинге (REPO-11). Пустой перечень означает, что репозитории сервисов заводить негде.
+//
+// Corresponds with GET /organizations/current/scm-connections (the `ListScmConnections` operationId).
+func (c *Client) ListScmConnections(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListScmConnectionsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListScmRepositories Репозитории, доступные подключениям организации
+//
+// Репозитории, которые подключения организации видят на хостингах кода (TRA-561): из них выбирают репозиторий нового сервиса. Уже привязанные к сервисам помечены `attached`, архивные не отдаются. Платформа перечень не хранит: он верен на момент запроса. Подключений нет — перечень пуст.
+//
+// Corresponds with GET /organizations/current/scm-repositories (the `ListScmRepositories` operationId).
+func (c *Client) ListScmRepositories(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListScmRepositoriesRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListServices Список сервисов
 //
 // Corresponds with GET /services (the `ListServices` operationId).
 func (c *Client) ListServices(ctx context.Context, params *ListServicesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListServicesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateServiceWithBody Создать сервис
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /services (the `CreateService` operationId).
+func (c *Client) CreateServiceWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateServiceRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateService Создать сервис
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /services (the `CreateService` operationId).
+func (c *Client) CreateService(ctx context.Context, body CreateServiceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateServiceRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -2013,6 +2222,60 @@ func NewListEnvironmentsRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewListScmConnectionsRequest constructs an http.Request for the ListScmConnections method
+func NewListScmConnectionsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/current/scm-connections")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListScmRepositoriesRequest constructs an http.Request for the ListScmRepositories method
+func NewListScmRepositoriesRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/current/scm-repositories")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListServicesRequest constructs an http.Request for the ListServices method
 func NewListServicesRequest(server string, params *ListServicesParams) (*http.Request, error) {
 	var err error
@@ -2063,6 +2326,46 @@ func NewListServicesRequest(server string, params *ListServicesParams) (*http.Re
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewCreateServiceRequest calls the generic CreateService builder with application/json body
+func NewCreateServiceRequest(server string, body CreateServiceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateServiceRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateServiceRequestWithBody constructs an http.Request for the CreateService method, with any body, and a specified content type
+func NewCreateServiceRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/services")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -2765,12 +3068,44 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /organizations/current/environments (the `ListEnvironments` operationId).
 	ListEnvironmentsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListEnvironmentsResponse, error)
 
+	// ListScmConnectionsWithResponse Подключения организации к хостингам кода
+	//
+	// Перечень подключений организации (REPO-05); их может быть несколько — по одному на организацию на хостинге (REPO-11). Пустой перечень означает, что репозитории сервисов заводить негде.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /organizations/current/scm-connections (the `ListScmConnections` operationId).
+	ListScmConnectionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListScmConnectionsResponse, error)
+
+	// ListScmRepositoriesWithResponse Репозитории, доступные подключениям организации
+	//
+	// Репозитории, которые подключения организации видят на хостингах кода (TRA-561): из них выбирают репозиторий нового сервиса. Уже привязанные к сервисам помечены `attached`, архивные не отдаются. Платформа перечень не хранит: он верен на момент запроса. Подключений нет — перечень пуст.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /organizations/current/scm-repositories (the `ListScmRepositories` operationId).
+	ListScmRepositoriesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListScmRepositoriesResponse, error)
+
 	// ListServicesWithResponse Список сервисов
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /services (the `ListServices` operationId).
 	ListServicesWithResponse(ctx context.Context, params *ListServicesParams, reqEditors ...RequestEditorFn) (*ListServicesResponse, error)
+
+	// CreateServiceWithBodyWithResponse Создать сервис
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /services (the `CreateService` operationId).
+	CreateServiceWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateServiceResponse, error)
+
+	// CreateServiceWithResponse Создать сервис
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /services (the `CreateService` operationId).
+	CreateServiceWithResponse(ctx context.Context, body CreateServiceJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateServiceResponse, error)
 
 	// GetServiceWithResponse Получить сервис по ID
 	//
@@ -3273,6 +3608,102 @@ func (r ListEnvironmentsResponse) ContentType() string {
 	return ""
 }
 
+type ListScmConnectionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ScmConnectionsResponse
+	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationproblemJSONDefault *ErrorModel
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListScmConnectionsResponse) GetJSON200() *ScmConnectionsResponse {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListScmConnectionsResponse) GetApplicationproblemJSONDefault() *ErrorModel {
+	return r.ApplicationproblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListScmConnectionsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListScmConnectionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListScmConnectionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListScmConnectionsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListScmRepositoriesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ScmRepositoriesResponse
+	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationproblemJSONDefault *ErrorModel
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListScmRepositoriesResponse) GetJSON200() *ScmRepositoriesResponse {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListScmRepositoriesResponse) GetApplicationproblemJSONDefault() *ErrorModel {
+	return r.ApplicationproblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListScmRepositoriesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListScmRepositoriesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListScmRepositoriesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListScmRepositoriesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListServicesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -3315,6 +3746,54 @@ func (r ListServicesResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListServicesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateServiceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ServiceResponse
+	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationproblemJSONDefault *ErrorModel
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateServiceResponse) GetJSON201() *ServiceResponse {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r CreateServiceResponse) GetApplicationproblemJSONDefault() *ErrorModel {
+	return r.ApplicationproblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateServiceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateServiceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateServiceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateServiceResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -4003,6 +4482,36 @@ func (c *ClientWithResponses) ListEnvironmentsWithResponse(ctx context.Context, 
 	return ParseListEnvironmentsResponse(rsp)
 }
 
+// ListScmConnectionsWithResponse Подключения организации к хостингам кода
+//
+// Перечень подключений организации (REPO-05); их может быть несколько — по одному на организацию на хостинге (REPO-11). Пустой перечень означает, что репозитории сервисов заводить негде.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /organizations/current/scm-connections (the `ListScmConnections` operationId).
+func (c *ClientWithResponses) ListScmConnectionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListScmConnectionsResponse, error) {
+	rsp, err := c.ListScmConnections(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListScmConnectionsResponse(rsp)
+}
+
+// ListScmRepositoriesWithResponse Репозитории, доступные подключениям организации
+//
+// Репозитории, которые подключения организации видят на хостингах кода (TRA-561): из них выбирают репозиторий нового сервиса. Уже привязанные к сервисам помечены `attached`, архивные не отдаются. Платформа перечень не хранит: он верен на момент запроса. Подключений нет — перечень пуст.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /organizations/current/scm-repositories (the `ListScmRepositories` operationId).
+func (c *ClientWithResponses) ListScmRepositoriesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListScmRepositoriesResponse, error) {
+	rsp, err := c.ListScmRepositories(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListScmRepositoriesResponse(rsp)
+}
+
 // ListServicesWithResponse Список сервисов
 //
 // Returns a wrapper object for the known response body format(s).
@@ -4014,6 +4523,32 @@ func (c *ClientWithResponses) ListServicesWithResponse(ctx context.Context, para
 		return nil, err
 	}
 	return ParseListServicesResponse(rsp)
+}
+
+// CreateServiceWithBodyWithResponse Создать сервис
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /services (the `CreateService` operationId).
+func (c *ClientWithResponses) CreateServiceWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateServiceResponse, error) {
+	rsp, err := c.CreateServiceWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateServiceResponse(rsp)
+}
+
+// CreateServiceWithResponse Создать сервис
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /services (the `CreateService` operationId).
+func (c *ClientWithResponses) CreateServiceWithResponse(ctx context.Context, body CreateServiceJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateServiceResponse, error) {
+	rsp, err := c.CreateService(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateServiceResponse(rsp)
 }
 
 // GetServiceWithResponse Получить сервис по ID
@@ -4492,6 +5027,72 @@ func ParseListEnvironmentsResponse(rsp *http.Response) (*ListEnvironmentsRespons
 	return response, nil
 }
 
+// ParseListScmConnectionsResponse parses an HTTP response from a ListScmConnectionsWithResponse call
+func ParseListScmConnectionsResponse(rsp *http.Response) (*ListScmConnectionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListScmConnectionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ScmConnectionsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorModel
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListScmRepositoriesResponse parses an HTTP response from a ListScmRepositoriesWithResponse call
+func ParseListScmRepositoriesResponse(rsp *http.Response) (*ListScmRepositoriesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListScmRepositoriesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ScmRepositoriesResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorModel
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListServicesResponse parses an HTTP response from a ListServicesWithResponse call
 func ParseListServicesResponse(rsp *http.Response) (*ListServicesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -4512,6 +5113,39 @@ func ParseListServicesResponse(rsp *http.Response) (*ListServicesResponse, error
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorModel
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateServiceResponse parses an HTTP response from a CreateServiceWithResponse call
+func ParseCreateServiceResponse(rsp *http.Response) (*CreateServiceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateServiceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ServiceResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ErrorModel
