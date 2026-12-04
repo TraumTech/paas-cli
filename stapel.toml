@@ -14,6 +14,9 @@ methods = [
     "GET /organizations/current/environments", # organization_inventory_http: окружения организации для stapel check (TRA-556)
     "GET /organizations/current/domain-zones", # organization_inventory_http: доменные зоны организации для stapel check (TRA-556)
     "GET /organizations/current/database-servers", # organization_inventory_http: СУБД и хранилища организации для stapel check (TRA-556)
+    "GET /organizations/current/scm-connections", # service_init_http: подключения к хостингам кода — что подключить, если репозиторий не виден (TRA-586)
+    "GET /organizations/current/scm-repositories", # service_init_http: виден ли репозиторий платформе и не привязан ли уже (TRA-586)
+    "POST /services", # service_init_http: stapel init заводит сервис поверх своего репозитория (TRA-586)
     "GET /services", # service_resolver_http: резолв имени продьюсера в id
     "GET /services/{id}", # protocol_source_http: метаданные сервиса перед получением контракта
     "GET /services/{id}/protocol", # protocol_source_http: получение контракта (sync/fetch)
