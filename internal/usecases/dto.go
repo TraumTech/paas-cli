@@ -120,9 +120,16 @@ type BrowserLoginResult struct {
 // WhoAmIResult — кому принадлежит текущий сохранённый вход. У входа личным
 // токеном (AUTH-22) кроме владельца известно, каким именно токеном вошли и
 // докуда он действует: платформа e-mail не знает, его помнит сам вход.
+//
+// Organization — организация, в которой пойдут команды (TRA-588);
+// OrganizationKnown=false — выбранной нет среди организаций пользователя, от
+// неё известен только OrganizationScope.ID.
 type WhoAmIResult struct {
-	Email  string
-	UserID string
+	Email             string
+	UserID            string
+	Organization      entities.Organization
+	OrganizationKnown bool
+	OrganizationScope entities.OrganizationScope
 }
 
 // LogoutResult — итог выхода. WasLoggedIn=false — сохранённого входа и не было:
@@ -155,4 +162,26 @@ type CheckServiceFileResult struct {
 	Notes []string
 	// Missing — на что файл ссылается, а в организации этого нет.
 	Missing []entities.MissingReference
+}
+
+// ListOrganizationsResult — организации пользователя; Selected — в какой
+// пойдут команды (nil — выбранной среди них нет), Scope — откуда выбор.
+type ListOrganizationsResult struct {
+	Organizations []entities.Organization
+	Selected      *entities.Organization
+	Scope         entities.OrganizationScope
+}
+
+// UseOrganizationInput — выбор организации по имени; Personal — вернуться в
+// личную.
+type UseOrganizationInput struct {
+	Name     string
+	Personal bool
+}
+
+// UseOrganizationResult — что выбрано. Overridden — задана
+// STAPEL_ORGANIZATION_ID: выбор сохранён, но команды пойдут по переменной.
+type UseOrganizationResult struct {
+	Organization entities.Organization
+	Overridden   bool
 }

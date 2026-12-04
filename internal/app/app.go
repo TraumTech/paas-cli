@@ -2,6 +2,7 @@ package app
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 	"os"
 	"strings"
@@ -26,6 +27,8 @@ import (
 	manifestreaderfile "github.com/TraumTech/paas-cli/internal/adapters/manifest_reader_file"
 	oauthclienthydra "github.com/TraumTech/paas-cli/internal/adapters/oauth_client_hydra"
 	operatorinstallerk8s "github.com/TraumTech/paas-cli/internal/adapters/operator_installer_k8s"
+	organizationchoicefile "github.com/TraumTech/paas-cli/internal/adapters/organization_choice_file"
+	organizationdirectoryhttp "github.com/TraumTech/paas-cli/internal/adapters/organization_directory_http"
 	organizationinventoryhttp "github.com/TraumTech/paas-cli/internal/adapters/organization_inventory_http"
 	protocolcompatibilityhttp "github.com/TraumTech/paas-cli/internal/adapters/protocol_compatibility_http"
 	protocolpublishhttp "github.com/TraumTech/paas-cli/internal/adapters/protocol_publish_http"
@@ -50,6 +53,8 @@ import (
 	databaseoperatorinstallcommandcli "github.com/TraumTech/paas-cli/internal/controllers/database_operator_install_command_cli"
 	dependencyregistercommandcli "github.com/TraumTech/paas-cli/internal/controllers/dependency_register_command_cli"
 	initcommandcli "github.com/TraumTech/paas-cli/internal/controllers/init_command_cli"
+	organizationlistcommandcli "github.com/TraumTech/paas-cli/internal/controllers/organization_list_command_cli"
+	organizationusecommandcli "github.com/TraumTech/paas-cli/internal/controllers/organization_use_command_cli"
 	protocolcompatibilitycommandcli "github.com/TraumTech/paas-cli/internal/controllers/protocol_compatibility_command_cli"
 	protocolfetchcommandcli "github.com/TraumTech/paas-cli/internal/controllers/protocol_fetch_command_cli"
 	protocolpublishcommandcli "github.com/TraumTech/paas-cli/internal/controllers/protocol_publish_command_cli"
@@ -120,7 +125,19 @@ func Run(ctx context.Context, args []string) error {
 			ci = source
 		}
 	}
-	client := withOrganization(httpClient(obs, envToken, credential, oauth, sessions, ci), platformEnv(envOrganizationID))
+	choices := organizationchoicefile.New()
+	savedChoice, err := choices.Load(ctx)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "! %v\n", err)
+	}
+	// userLogin — запросы идут сохранённым входом человека, а не токеном
+	// сервиса или запуска CI.
+	userLogin := envToken == "" && ci == nil && credential != nil
+	organization := resolveOrganization(platformEnv(envOrganizationID), userLogin, savedChoice)
+	// plainClient — без заголовка организации: перечень организаций и проверка
+	// входа отвечают и при устаревшем выборе.
+	plainClient := httpClient(obs, envToken, credential, oauth, sessions, ci)
+	client := withOrganization(plainClient, organization.ID)
 
 	source, err := protocolsourcehttp.New(baseURL, client)
 	if err != nil {
@@ -218,11 +235,18 @@ func Run(ctx context.Context, args []string) error {
 		usecases.NewInstallOperator(operatorSource, clusterDirectory, operatorinstallerk8s.New()),
 	)
 
-	login := authlogincommandcli.New(usecases.NewBrowserLogin(browserauthorizerlocal.New(oauth, os.Stderr), sessions))
+	organizations, err := organizationdirectoryhttp.New(baseURL, plainClient)
+	if err != nil {
+		return err
+	}
+	listOrganizations := organizationlistcommandcli.New(usecases.NewListOrganizations(organizations, organization))
+	useOrganization := organizationusecommandcli.New(usecases.NewUseOrganization(organizations, choices, organization))
+
+	login := authlogincommandcli.New(usecases.NewBrowserLogin(browserauthorizerlocal.New(oauth, os.Stderr), sessions, choices))
 	// Проверка входа OIDC идёт клиентом платформы: тем же токеном доступа, с тем
 	// же продлением.
-	whoami := authwhoamicommandcli.New(usecases.NewWhoAmI(sessions, userinfohydra.New(oauthURL, client)))
-	logout := authlogoutcommandcli.New(usecases.NewLogout(sessions, oauth))
+	whoami := authwhoamicommandcli.New(usecases.NewWhoAmI(sessions, userinfohydra.New(oauthURL, plainClient), organizations, organization))
+	logout := authlogoutcommandcli.New(usecases.NewLogout(sessions, oauth, choices))
 
 	root := &cli.Command{
 		Name:    "stapel",
@@ -297,6 +321,14 @@ func Run(ctx context.Context, args []string) error {
 				Name:     "registry",
 				Usage:    "реестр образов платформы",
 				Commands: []*cli.Command{registryLogin.CLICommand()},
+			},
+			{
+				Name:  "org",
+				Usage: "организация, в которой работают команды",
+				Commands: []*cli.Command{
+					listOrganizations.CLICommand(),
+					useOrganization.CLICommand(),
+				},
 			},
 			{
 				Name:  "auth",
