@@ -36,4 +36,5 @@ checksum:
 release:
   github:
     owner: TraumTech
-    name: paas-cli
+    # Репозиторий переименован; имена архивов (paas-cli_…) прежние — их ждёт установщик.
+    name: stapel-cli
