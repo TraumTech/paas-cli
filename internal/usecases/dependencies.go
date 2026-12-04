@@ -6,7 +6,7 @@ import (
 	"github.com/TraumTech/paas-cli/internal/entities"
 )
 
-//go:generate go run go.uber.org/mock/mockgen@latest -destination=dependencies_mock_test.go -package=usecases github.com/TraumTech/paas-cli/internal/usecases ProtocolSource,ProtocolStore,CandidateReader,CompatibilitySource,RegistryDirectory,VersionPublisher,BuildPublisher,ProtocolPublisher,DependencyRegistrar,ManifestReader,FormReader,ComponentReader,ServiceResolver,LoginInspector,LoginRevoker,SessionStore,BrowserAuthorizer
+//go:generate go run go.uber.org/mock/mockgen@latest -destination=dependencies_mock_test.go -package=usecases github.com/TraumTech/paas-cli/internal/usecases ProtocolSource,ProtocolStore,CandidateReader,CompatibilitySource,RegistryDirectory,VersionPublisher,BuildPublisher,ProtocolPublisher,DependencyRegistrar,ManifestReader,FormReader,ComponentReader,ServiceResolver,LoginInspector,LoginRevoker,SessionStore,BrowserAuthorizer,OrganizationDirectory,OrganizationChoiceStore
 
 // ProtocolSource достаёт актуальный опубликованный контракт сервиса из платформы.
 // Непустой methods — контракт, суженный платформой до этих методов (CLI-09);
@@ -156,4 +156,19 @@ type BrowserAuthorizer interface {
 // не попадают (вызывающий сам решает, что это ошибка).
 type ServiceResolver interface {
 	ResolveIDs(ctx context.Context, names []string) (map[string]string, error)
+}
+
+// OrganizationDirectory — организации, где пользователь участник (TRA-588).
+// Отвечает независимо от выбранной организации.
+type OrganizationDirectory interface {
+	Organizations(ctx context.Context) ([]entities.Organization, error)
+}
+
+// OrganizationChoiceStore хранит выбор `stapel org use` локально у
+// пользователя. Load возвращает nil, когда выбора нет; Clear от его отсутствия
+// не падает.
+type OrganizationChoiceStore interface {
+	Save(ctx context.Context, choice entities.OrganizationChoice) error
+	Load(ctx context.Context) (*entities.OrganizationChoice, error)
+	Clear(ctx context.Context) error
 }

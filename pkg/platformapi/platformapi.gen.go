@@ -713,6 +713,26 @@ type ListZonesOutputBody struct {
 	Zones  []DomainZoneResponse `json:"zones"`
 }
 
+// OrganizationListItem defines model for OrganizationListItem.
+type OrganizationListItem struct {
+	// Current В ней идёт этот запрос
+	Current bool               `json:"current"`
+	Id      openapi_types.UUID `json:"id"`
+	Name    string             `json:"name"`
+
+	// Personal Личная организация пользователя, заведена платформой сама
+	Personal bool `json:"personal"`
+}
+
+// OrganizationListOutputBody defines model for OrganizationListOutputBody.
+type OrganizationListOutputBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Examples: https://api.stapel.sh/schemas/OrganizationListOutputBody.json
+	Schema        *string                `json:"$schema,omitempty"`
+	Organizations []OrganizationListItem `json:"organizations"`
+}
+
 // PersonalTokenResponse defines model for PersonalTokenResponse.
 type PersonalTokenResponse struct {
 	CreatedAt  time.Time          `json:"created_at"`
@@ -1261,6 +1281,13 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 // The interface specification for the client above.
 type ClientInterface interface {
 
+	// ListOrganizations Организации пользователя
+	//
+	// Организации, где пользователь участник, старые сверху; личная помечена `personal`, `current` — та, в которой идёт этот запрос. Организацию выбирает клиент заголовком `X-Organization-Id` в каждом запросе; без заголовка — личная.
+	//
+	// Corresponds with GET /organizations (the `ListOrganizations` operationId).
+	ListOrganizations(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListClusters Кластеры организации
 	//
 	// Перечень подключённых кластеров организации (CLS-01). last_contact_at показывает, когда связь подтверждалась последний раз: доступ могли отозвать на стороне владельца.
@@ -1455,6 +1482,23 @@ type ClientInterface interface {
 	//
 	// Corresponds with DELETE /tokens/{tokenID} (the `RevokePersonalToken` operationId).
 	RevokePersonalToken(ctx context.Context, tokenID openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+}
+
+// ListOrganizations Организации пользователя
+//
+// Организации, где пользователь участник, старые сверху; личная помечена `personal`, `current` — та, в которой идёт этот запрос. Организацию выбирает клиент заголовком `X-Organization-Id` в каждом запросе; без заголовка — личная.
+//
+// Corresponds with GET /organizations (the `ListOrganizations` operationId).
+func (c *Client) ListOrganizations(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListOrganizationsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
 }
 
 // ListClusters Кластеры организации
@@ -1940,6 +1984,33 @@ func (c *Client) RevokePersonalToken(ctx context.Context, tokenID openapi_types.
 		return nil, err
 	}
 	return c.Client.Do(req)
+}
+
+// NewListOrganizationsRequest constructs an http.Request for the ListOrganizations method
+func NewListOrganizationsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
 }
 
 // NewListClustersRequest constructs an http.Request for the ListClusters method
@@ -2918,6 +2989,15 @@ func WithBaseURL(baseURL string) ClientOption {
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
 
+	// ListOrganizationsWithResponse Организации пользователя
+	//
+	// Организации, где пользователь участник, старые сверху; личная помечена `personal`, `current` — та, в которой идёт этот запрос. Организацию выбирает клиент заголовком `X-Organization-Id` в каждом запросе; без заголовка — личная.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /organizations (the `ListOrganizations` operationId).
+	ListOrganizationsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListOrganizationsResponse, error)
+
 	// ListClustersWithResponse Кластеры организации
 	//
 	// Перечень подключённых кластеров организации (CLS-01). last_contact_at показывает, когда связь подтверждалась последний раз: доступ могли отозвать на стороне владельца.
@@ -3142,6 +3222,54 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with DELETE /tokens/{tokenID} (the `RevokePersonalToken` operationId).
 	RevokePersonalTokenWithResponse(ctx context.Context, tokenID openapi_types.UUID, reqEditors ...RequestEditorFn) (*RevokePersonalTokenResponse, error)
+}
+
+type ListOrganizationsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OrganizationListOutputBody
+	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationproblemJSONDefault *ErrorModel
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListOrganizationsResponse) GetJSON200() *OrganizationListOutputBody {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListOrganizationsResponse) GetApplicationproblemJSONDefault() *ErrorModel {
+	return r.ApplicationproblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListOrganizationsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListOrganizationsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListOrganizationsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListOrganizationsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
 }
 
 type ListClustersResponse struct {
@@ -4221,6 +4349,21 @@ func (r RevokePersonalTokenResponse) ContentType() string {
 	return ""
 }
 
+// ListOrganizationsWithResponse Организации пользователя
+//
+// Организации, где пользователь участник, старые сверху; личная помечена `personal`, `current` — та, в которой идёт этот запрос. Организацию выбирает клиент заголовком `X-Organization-Id` в каждом запросе; без заголовка — личная.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /organizations (the `ListOrganizations` operationId).
+func (c *ClientWithResponses) ListOrganizationsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListOrganizationsResponse, error) {
+	rsp, err := c.ListOrganizations(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListOrganizationsResponse(rsp)
+}
+
 // ListClustersWithResponse Кластеры организации
 //
 // Перечень подключённых кластеров организации (CLS-01). last_contact_at показывает, когда связь подтверждалась последний раз: доступ могли отозвать на стороне владельца.
@@ -4618,6 +4761,39 @@ func (c *ClientWithResponses) RevokePersonalTokenWithResponse(ctx context.Contex
 		return nil, err
 	}
 	return ParseRevokePersonalTokenResponse(rsp)
+}
+
+// ParseListOrganizationsResponse parses an HTTP response from a ListOrganizationsWithResponse call
+func ParseListOrganizationsResponse(rsp *http.Response) (*ListOrganizationsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListOrganizationsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OrganizationListOutputBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorModel
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSONDefault = &dest
+
+	}
+
+	return response, nil
 }
 
 // ParseListClustersResponse parses an HTTP response from a ListClustersWithResponse call

@@ -7,6 +7,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/TraumTech/paas-cli/internal/entities"
 )
 
 func TestWithOrganization(t *testing.T) {
@@ -30,5 +32,36 @@ func TestWithOrganization(t *testing.T) {
 		require.NoError(t, err)
 		resp.Body.Close()
 		assert.Empty(t, got)
+	})
+
+	t.Run("исходный клиент остаётся без заголовка", func(t *testing.T) {
+		plain := &http.Client{Transport: http.DefaultTransport}
+		withOrganization(plain, "org-2")
+		got = ""
+		resp, err := plain.Get(srv.URL)
+		require.NoError(t, err)
+		resp.Body.Close()
+		assert.Empty(t, got)
+	})
+}
+
+func TestResolveOrganization(t *testing.T) {
+	saved := &entities.OrganizationChoice{ID: "org-saved", Name: "NomadVisa"}
+
+	t.Run("переменная важнее сохранённого выбора", func(t *testing.T) {
+		assert.Equal(t, entities.OrganizationScope{ID: "org-env", Source: entities.OrganizationFromEnv},
+			resolveOrganization("org-env", true, saved))
+	})
+	t.Run("вход пользователя берёт сохранённый выбор", func(t *testing.T) {
+		assert.Equal(t, entities.OrganizationScope{ID: "org-saved", Source: entities.OrganizationSaved},
+			resolveOrganization("", true, saved))
+	})
+	t.Run("токену сервиса и CI сохранённый выбор не достаётся", func(t *testing.T) {
+		assert.Equal(t, entities.OrganizationScope{Source: entities.OrganizationDefault},
+			resolveOrganization("", false, saved))
+	})
+	t.Run("без выбора — личная", func(t *testing.T) {
+		assert.Equal(t, entities.OrganizationScope{Source: entities.OrganizationDefault},
+			resolveOrganization("", true, nil))
 	})
 }

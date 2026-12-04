@@ -28,14 +28,35 @@ func rootWith(whoami CurrentUser, out *bytes.Buffer) *cli.Command {
 func TestCommandRun_Success(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	whoami := NewMockCurrentUser(ctrl)
-	whoami.EXPECT().Execute(gomock.Any()).Return(&usecases.WhoAmIResult{Email: "user@example.com"}, nil)
+	whoami.EXPECT().Execute(gomock.Any()).Return(&usecases.WhoAmIResult{
+		Email:             "user@example.com",
+		Organization:      entities.Organization{ID: "id-nomad", Name: "NomadVisa"},
+		OrganizationKnown: true,
+		OrganizationScope: entities.OrganizationScope{ID: "id-nomad", Source: entities.OrganizationSaved},
+	}, nil)
 
 	var out bytes.Buffer
 	root := rootWith(whoami, &out)
 	err := root.Run(context.Background(), []string{"paas-cli", "auth", "whoami"})
 
 	require.NoError(t, err)
+	assert.Equal(t, "✓ Вы вошли как user@example.com\n  Организация: NomadVisa (выбрана `stapel org use`)\n", out.String())
+}
+
+func TestCommandRun_OrganizationGone(t *testing.T) {
+	ctrl := gomock.NewController(t)
+	whoami := NewMockCurrentUser(ctrl)
+	whoami.EXPECT().Execute(gomock.Any()).Return(&usecases.WhoAmIResult{
+		Email:             "user@example.com",
+		OrganizationScope: entities.OrganizationScope{ID: "id-gone", Source: entities.OrganizationSaved},
+	}, nil)
+
+	var out bytes.Buffer
+	err := rootWith(whoami, &out).Run(context.Background(), []string{"paas-cli", "auth", "whoami"})
+
+	require.NoError(t, err)
 	assert.Contains(t, out.String(), "Вы вошли как user@example.com")
+	assert.Contains(t, out.String(), "id-gone")
 }
 
 func TestCommandRun_PropagatesUseCaseError(t *testing.T) {
